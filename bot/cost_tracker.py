@@ -273,8 +273,14 @@ def build_daily_cost_report(
     target_monthly_usd: float = 10.0,
     max_monthly_usd: float = 20.0,
     now: datetime | None = None,
-) -> str:
-    """Build the daily Hebrew WhatsApp cost report + budget optimization advice."""
+    only_if_alert: bool = False,
+) -> str | None:
+    """Build the daily Hebrew WhatsApp cost report + budget optimization advice.
+
+    When ``only_if_alert=True``, returns ``None`` (stay silent) unless spending
+    is projected to exceed ``target_monthly_usd`` (or MTD spend already reached
+    >= 80% of ``target_monthly_usd``).
+    """
     now_il = (now or datetime.now(IL_TZ)).astimezone(IL_TZ)
     today = now_il.date()
     daily_target = target_monthly_usd / 30.0
@@ -313,8 +319,12 @@ def build_daily_cost_report(
     avg_daily = sum(week_by_day.values()) / active_days if week_by_day else today_cost
     avg_proj = avg_daily * 30.0
 
-    over_target = (today_cost > daily_target) or (avg_proj > target_monthly_usd)
-    over_max = (today_cost > daily_max) or (avg_proj > max_monthly_usd)
+    approaching_cap = (mtd_cost >= target_monthly_usd * 0.80) or (mtd_cost >= max_monthly_usd * 0.80)
+    over_target = (today_cost > daily_target) or (avg_proj > target_monthly_usd) or approaching_cap
+    over_max = (today_cost > daily_max) or (avg_proj > max_monthly_usd) or (mtd_cost >= max_monthly_usd * 0.85)
+
+    if only_if_alert and not over_target:
+        return None
 
     header_emoji = "🚨" if over_max else ("⚠️" if over_target else "✅")
     lines = [
