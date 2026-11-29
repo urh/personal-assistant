@@ -1,0 +1,24 @@
+{
+  "name": "uri-finance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Israeli bank/credit card scraper for the user's personal finance assistant. Exposed as an MCP server (finance-mcp), runs sandboxed via systemd-run with a Squid forward proxy that only allowlists MAX/Isracard/Amex domains.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "scrape": "node scrape.mjs",
+    "scrape:max": "node scrape.mjs max",
+    "scrape:isracard": "node scrape.mjs isracard",
+    "scrape:amex": "node scrape.mjs amex",
+    "mcp": "node mcp-server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "israeli-bank-scrapers": "^6.7.8",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "zod": "^3.25.76"
+  }
+}

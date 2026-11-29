@@ -1,0 +1,14 @@
+[Unit]
+Description=WhatsApp Go Bridge (whatsmeow)
+After=network-online.target
+
+[Service]
+Type=simple
+User=assistant
+WorkingDirectory=/opt/whatsapp-mcp/whatsapp-bridge
+ExecStart=/opt/whatsapp-mcp/whatsapp-bridge/whatsapp-client
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

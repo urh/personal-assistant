@@ -1,0 +1,21 @@
+[Unit]
+Description=Personal WhatsApp AI Assistant
+After=network-online.target whatsapp-bridge.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=assistant
+Group=assistant
+WorkingDirectory=/opt/assistant
+EnvironmentFile=/etc/assistant.env
+ExecStart=/opt/assistant/.venv/bin/python -m bot.whatsapp_only
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=35
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
