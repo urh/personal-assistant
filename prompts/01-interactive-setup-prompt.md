@@ -19,7 +19,7 @@ Assume I am **not** a DevOps or Linux expert. Follow these rules strictly:
 Greet me briefly and ask me these 3 things (keep it super easy to answer):
 
 1. **Which features do you want?** (Reply with numbers, e.g. `1, 3, 4, 6`):
-   1. **Core WhatsApp Assistant (Always included)** — Private WhatsApp groups with a wake word, long-term memory per group, Hebrew/English voice transcription, scheduled reminders, and per-message + daily 21:00 API cost tracking.
+   1. **Core WhatsApp Assistant (Always included)** — Private WhatsApp groups with a wake word, long-term memory per group, Hebrew/English voice transcription, scheduled reminders, and per-message cost display + automatic alert only when usage approaches the monthly budget limit.
    2. **Notion Tasks, Gmail & Google Calendar** — Weekly open-task digest with snoozing, email reading/drafting, calendar checks.
    3. **Shufersal (`urh/shufersal-mcp`)** — Search groceries, edit existing orders, and place orders (always asks confirmation first).
    4. **Wolt (`urh/wolt-mcp`)** — Compare baskets and order food/groceries (uses browser session token, never asks for Google password).
@@ -103,7 +103,7 @@ For each feature I picked in Phase 1, clone/configure it into the bot's lazy-loa
 
 ### Phase 7: Go Live & Verify
 1. Install `systemd/assistant.service` (with `KillMode=mixed` and `TimeoutStopSec=35`) and `systemctl enable --now assistant`.
-2. Register the daily 21:00 `$0` cost watchdog (`scripts/daily_cost_whatsapp.py`) in `bot.sqlite3`.
+2. Register the daily 21:00 `$0` budget watchdog (`scripts/daily_cost_whatsapp.py` — silent when on budget, alerts only when projected/MTD usage approaches the monthly cap) in `bot.sqlite3`.
 3. Ask me to send `<my-wake-word> מה המצב?` in my WhatsApp group and verify:
    - The bot reacts with 🤖 and replies cleanly,
    - The reply includes the `💸 $0.0xx` per-action cost footer,
